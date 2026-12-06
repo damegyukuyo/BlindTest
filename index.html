@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blind Test Musical</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Dépendance 2 : Canvas-Confetti pour les animations de victoire -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+    <main class="app-container">
+        <!-- En-tête : Titre, Accueil et Score -->
+        <header class="app-header">
+            <h1>🎵 Blind Test</h1>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <button id="home-btn" class="btn btn-secondary hidden" style="width: auto; margin-top: 0; padding: 8px 14px;" title="Retour à l'accueil">Accueil</button>
+                <div id="score-badge" class="score-badge hidden">
+                    Score : <span id="score">0</span> / <span id="total-questions">10</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Écran 1 : Choix du thème / artiste (Optionnel, visible au début) -->
+        <section id="setup-screen" class="card">
+            <h2>Choisis un univers musical</h2>
+            <p class="subtitle">Tape le nom d'un artiste ou d'un genre pour lancer la partie</p>
+            <div class="mode-selector">
+                <label class="mode-option">
+                    <input type="radio" name="search-mode" value="artist" checked>
+                    <span>🎤 Artiste</span>
+                </label>
+                <label class="mode-option">
+                    <input type="radio" name="search-mode" value="genre">
+                    <span>🎧 Genre / Thème</span>
+                </label>
+            </div>
+            <div class="input-group">
+                <input type="text" id="theme-input" placeholder="Ex: Daft Punk, Années 80, Rap FR..."
+                    autocomplete="off">
+                <button id="start-btn" class="btn btn-primary">Jouer</button>
+            </div>
+        </section>
+
+        <!-- Conteneur côte à côte : Jeu + Historique -->
+        <div class="game-layout">
+            <!-- Écran 2 : Zone de jeu (Cachée au départ avec la classe .hidden) -->
+            <section id="game-screen" class="card hidden">
+
+            <!-- Barre de progression du temps -->
+            <div class="timer-container">
+                <div id="timer-bar" class="timer-bar"></div>
+            </div>
+
+            <!-- Pochette floutée qui se révèle à la fin du round -->
+            <div class="cover-wrapper">
+                <img id="album-cover" src="https://via.placeholder.com/200/1e293b/ffffff?text=?" alt="Pochette"
+                    class="album-cover blurred">
+                <button id="play-pause-btn" class="play-btn" title="Lecture / Pause">▶</button>
+            </div>
+
+            <!-- Conteneur pour WaveSurfer.js -->
+            <div id="waveform" class="waveform-box"></div>
+
+            <!-- Zone de réponse : Choix multiples (QCM) -->
+            <!-- <div id="choices-container" class="choices-grid">
+                <button class="choice-btn" data-index="0">Proposition 1</button>
+                <button class="choice-btn" data-index="1">Proposition 2</button>
+                <button class="choice-btn" data-index="2">Proposition 3</button>
+                <button class="choice-btn" data-index="3">Proposition 4</button>
+            </div> -->
+
+            <!-- Ou Zone de réponse : Saisie libre (si tu préfères faire deviner au clavier) -->
+
+            <form id="guess-form" class="input-group">
+                <input type="text" id="guess-input" placeholder="Titre ou artiste..." autocomplete="off">
+                <button type="submit" class="btn btn-primary">Valider</button>
+                <button type="button" id="skip-btn" class="btn btn-primary">Passer</button>
+            </form>
+
+
+            <!-- Feedback et bouton suivant -->
+            <div class="feedback-area">
+                <p id="feedback-message" class="feedback-text"></p>
+                <button id="next-btn" class="btn btn-secondary hidden">Morceau suivant ➔</button>
+            </div>
+
+        </section>
+
+        <!-- Historique des titres passés -->
+        <section id="history-section" class="card hidden history-card">
+            <h3 class="history-title">Titres passés</h3>
+            <ul id="history-list" class="history-list"></ul>
+        </section>
+        </div>
+    </main>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
